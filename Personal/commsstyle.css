@@ -1,0 +1,113 @@
+@charset "utf-8";
+@font-face
+{
+	font-family: Teko;
+	src: url("fonts/Teko-Variable.woff") format('woff'),
+	url("fonts/Teko-Variable.ttf") format('truetype');
+}
+* {
+	padding: 0;
+	margin: 0;
+    color:white;
+    font-family: Teko;
+}
+p, ul, ol, figcaption {
+    font-size: 30px;
+}
+h1 {
+    font-size: 100px;
+    text-align: center;
+    text-shadow: 0px 0px 50px black;
+
+}
+h2 {
+    font-size: 50px;
+    text-align: center;
+}
+h3 {
+    font-size: 40px;
+}
+div#pricingholder {
+    display:grid;
+    grid-template-columns: 50% 50%;
+    gap: 10px;
+}
+.innerholder {
+    padding: 1em;
+    border: 2px rgba(255,255,255,0.5) solid;
+    border-radius: 10px;
+}
+html {
+    background: black url("images/Background.png") center center/cover no-repeat fixed;
+}
+body {
+    padding: 1em;
+}
+div#cards {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap:10px;
+}
+.card {
+    background-color: black;
+    background-color:rgba(0,0,0,0.5);
+    border-radius: 20px;
+    padding:1em;
+}
+div#fleximagescontainer {
+    display:grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 10px;
+}
+.fleximage img {
+    outline: 0px solid white;
+    outline-offset: 0px;
+    border-radius: 20px;
+    transition: outline-width 0.1s linear, outline-offset 0.1s linear;
+    max-width:100%;
+    height: auto;
+    
+}
+.fleximage img:hover {
+    outline-width: 2px;
+    outline-offset: -2px;
+}
+ul {
+    list-style: "- ";
+    list-style-position: inside;
+}
+li {
+    padding-left: 20px;
+}
+div#maincontent {
+    width:90%;
+    margin:auto;
+}
+@media screen and (min-width: 600px) and (max-width: 899px) {
+  div#fleximagescontainer {
+        grid-template-columns: auto auto auto;
+    }
+    figcaption {
+    font-size: 20px;   
+    }
+    div#pricingholder {
+        grid-template-columns: auto;
+    }
+}
+
+@media screen and (max-width:599px) {
+    
+    div#cards {
+        grid-template-columns: auto;
+    }
+    div#fleximagescontainer {
+        grid-template-columns: auto auto;
+    }
+    
+   h1 {
+        font-size: 70px;
+    }
+    div#pricingholder {
+        grid-template-columns: auto;
+    }
+}
