@@ -6,20 +6,24 @@
 	url("Teko-Variable.ttf") format('truetype');
 }
 html {
-	background-color: blue;
+	background-color: black;
 	background-image: url(Images/MainPage/Background.png);
 	background-attachment: fixed;
+	background-position: center center;
 	background-size:cover;
 	font-family: Teko, Cascadia Code, arial;
 	padding: 0;
 	margin: 0;
 	border: 0;
 	}
+iframe {
+	aspect-ratio: 16/9;
+}
 * {
 	padding:0;
 	margin:0;
 }
-p, h1, h2, h3, h4, h5, h6, figcaption, ul li, ol li{
+p, h1, h2, h3, h4, h5, h6, figcaption, ul li, ol li, label{
 	color: white;
 	text-decoration-color: white;
 	font-family: Teko;
@@ -105,7 +109,7 @@ a:hover, a:hover > * {
 	gap: 20px;
 	flex-flow: row wrap;
 	}
-.event {
+.event .imagebox {
 	position:relative;
 	overflow: hidden;
 	border-radius:20px;
@@ -115,17 +119,15 @@ a:hover, a:hover > * {
 	width: 400px;
 	height: 400px;
 }
-.eventcontainer .event img {
+.eventcontainer .event .imagebox img {
 	height:auto;
 	max-width:400px;
 	transition: filter 0.5s;
 	display:block;
 	padding:0;
 }
-.eventcontainer .event:hover img{
-	filter: blur(10px);
-}
-.eventcontainer .event .hoverinfo {
+.eventcontainer .event .imagebox .hoverinfo {
+		display:block;
 	filter:opacity(0%);
 	position: absolute;
 	top: 50%;
@@ -133,12 +135,51 @@ a:hover, a:hover > * {
 	transition: filter 0.2s;
 	transform: translate(-50%, -50%);
 }
-.eventcontainer .event:hover .hoverinfo {
-	display:block;
-	filter:opacity(100%);
+@media only screen and not (hover: none) or (pointer: coarse) {
+	.eventcontainer .event .imagebox:hover img{
+		filter: blur(10px);
+	}
+	.eventcontainer .event .imagebox:hover .hoverinfo {
+		filter:opacity(100%);
+	}
 }
 .eventcontainer {
 	width:fit-content;
+}
+/* Mobile fallback buttons*/
+input {
+	display: none;
+}
+.mobilebutton {
+	display: none;
+}
+@media only screen and (hover: none) or (pointer: coarse) {
+	.mobilebutton {
+		display:block;
+		vertical-align: center;
+		align-content: center;
+		text-align:center;
+		height: 80px;
+		
+	}
+	.button {
+		width:100%;
+		margin: auto;
+		padding: 10px 60px;
+		border: 2px solid white;
+		border-radius: 20px;
+		user-select: none;
+	}
+	#e1:checked ~ .button  {
+		background-color: grey;
+		transition: background-color 0.1s;
+	}
+	.event:has(.mobilebutton input:checked) .imagebox img {
+		filter: blur(10px);
+	}
+	.event:has(.mobilebutton input:checked) .imagebox .hoverinfo {
+		filter:opacity(100%);
+	}
 }
 /* Event Hover Text */
 .eventorganizer, .eventtitle, .eventdesc {
@@ -203,7 +244,7 @@ footer img {
 footer a {
 	text-decoration: none;
 }
-@media only screen and (max-width: 1000px) {
+@media only screen and (max-aspect-ratio: 16/9) and (max-width: 930px) {
 	footer {
 		grid-template-columns: 50% 50%;
 	}
@@ -220,5 +261,7 @@ footer a {
 		flex-flow: row wrap;
 		margin: 0 3em;
 	}
-	
+	.threebox a {
+		padding: 2em;
+	}
 }
