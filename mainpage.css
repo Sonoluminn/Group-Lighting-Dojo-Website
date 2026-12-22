@@ -135,7 +135,7 @@ a:hover, a:hover > * {
 	transition: filter 0.2s;
 	transform: translate(-50%, -50%);
 }
-@media only screen (pointer: fine) {
+@media only screen and (pointer: fine) {
 	.eventcontainer .event .imagebox:hover img{
 		filter: blur(10px);
 	}
