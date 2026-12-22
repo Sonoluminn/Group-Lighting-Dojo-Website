@@ -135,7 +135,7 @@ a:hover, a:hover > * {
 	transition: filter 0.2s;
 	transform: translate(-50%, -50%);
 }
-@media only screen and (hover) and (pointer: fine) {
+@media only screen (pointer: fine) {
 	.eventcontainer .event .imagebox:hover img{
 		filter: blur(10px);
 	}
@@ -153,7 +153,7 @@ input {
 .mobilebutton {
 	display: none;
 }
-@media only screen and (hover: none) or (pointer: coarse) {
+@media only screen and (pointer: coarse) {
 	.mobilebutton {
 		display:block;
 		vertical-align: center;
